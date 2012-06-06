@@ -19,7 +19,7 @@ define "jetty-buildr" do
   deps = compile.dependencies.collect { |t| t.to_s }
   package(:war)
 
-  task :run => :compile do
-    Java::Commands.java('MyServer', :classpath => compile.dependencies + [compile.target.to_s])
+  task run: :compile do
+    Java::Commands.java('MyServer', classpath: compile.dependencies + [compile.target.to_s])
   end
 end
